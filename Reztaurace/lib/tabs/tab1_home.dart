@@ -7,6 +7,8 @@ import '../states/state_restaurant.dart';
 
 import '../widgets/slideshow.dart';
 import '../widgets/circle_list_item.dart';
+import '../widgets/menuitem_slideshow.dart';
+import 'package:reztaurace/darkMode/setMode.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -28,19 +30,19 @@ class Home extends StatelessWidget {
         RowList(
           items: [
             CircleListItem(
-                image: 'assets/images/trans_001.png',
+                image: isDarkMode ? 'assets/images/icons_tab1/tab2_dark.png' : 'assets/images/icons_tab1/tab2_light.png',
+                onTap: (){
+                  DefaultTabController.of(context).animateTo(1);
+                }),
+            CircleListItem(
+                image: isDarkMode ? 'assets/images/icons_tab1/tab3_dark.png' : 'assets/images/icons_tab1/tab3_light.png',
                 onTap: (){
                   DefaultTabController.of(context).animateTo(2);
                 }),
             CircleListItem(
-                image: 'assets/images/trans_002.png',
+                image: isDarkMode ? 'assets/images/icons_tab1/tab4_dark.png' : 'assets/images/icons_tab1/tab4_light.png',
                 onTap: (){
                   DefaultTabController.of(context).animateTo(3);
-                }),
-            CircleListItem(
-                image: 'assets/images/trans_003.png',
-                onTap: (){
-                  DefaultTabController.of(context).animateTo(4);
                 }),
           ],
         ),
@@ -73,6 +75,10 @@ class Home extends StatelessWidget {
                 ),
           ],
         ),
+
+        //child 4 - menulist with restaurantid
+        const Padding(padding: EdgeInsets.all(20),child: Text("Na co máte chuť?")),
+        RandomMenuItemsRow(onItemTap: (menuitem, restaurantId) {},)
       ],
     );
   }

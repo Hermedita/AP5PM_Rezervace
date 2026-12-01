@@ -283,7 +283,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          "Otevírací doba: ",
+          "Dnešní otevírací doba: ",
             style: TextStyle(
               fontSize: 24)
         ),
@@ -357,7 +357,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
           fontSize: 20)
         ),
       icon: const Icon(Icons.menu_book),
-      onPressed: () => {},
+      onPressed: () => { DefaultTabController.of(context).animateTo(2)},
       label: const Text("Menu", style: TextStyle(color: Colors.white)),
     );
   }
