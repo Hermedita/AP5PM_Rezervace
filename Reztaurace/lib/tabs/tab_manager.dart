@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reztaurace/data/lang_data.dart';
 import 'package:reztaurace/data/themes/app_themes.dart';
 import 'package:reztaurace/data/themes/colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,6 +23,7 @@ class _TabManagerState extends State<TabManager> {
   void initState(){
     super.initState();
     retrieveThemeMode();
+    retrieveLanguage();
   }
 
   Future<void> retrieveThemeMode() async {
@@ -37,6 +39,23 @@ class _TabManagerState extends State<TabManager> {
     });
   }
 
+  Future<void> retrieveLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      if(prefs.getString("language") != null){
+        if(prefs.getString("language") == "cs"){
+          setState(() {
+            lang = languages[0];
+          });
+        }else{
+          setState(() {
+            lang = languages[1];
+          });
+        }
+      }
+    });
+  }
+
   Future<void> _toggleMode() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -46,6 +65,19 @@ class _TabManagerState extends State<TabManager> {
       }else{
         _themeMode = ThemeMode.light;
         prefs.setBool("darkMode", false);
+      }
+    });
+  }
+
+  Future<void> _toggleLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      if(lang == languages[0]){
+        lang = languages[0];
+        prefs.setString("language", "cs");
+      }else{
+        lang = languages[1];
+        prefs.setString("language", "en");
       }
     });
   }
@@ -90,6 +122,7 @@ class _TabManagerState extends State<TabManager> {
               const Kalendar(),
               Nastaveni(
                 toggleMode: _toggleMode,
+                toggleLanguage: _toggleLanguage
                 )
             ],
           ),

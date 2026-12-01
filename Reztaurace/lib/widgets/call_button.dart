@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:reztaurace/data/restaurant_data.dart';
+import 'package:reztaurace/data/lang_data.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CallButton extends StatelessWidget{
@@ -29,7 +29,7 @@ class CallButton extends StatelessWidget{
         )
       ),
       onPressed: phone.isEmpty ? null : () => _makePhoneCall(context),
-      label: const Text("Zavolat", style: TextStyle(color: Colors.white))
+      label: Text((lang == languages[0]) ? cs_lang_data["call"] : en_lang_data["call"], style: const TextStyle(color: Colors.white))
     );
   }
 }
