@@ -52,6 +52,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
   Column permissionNotGiven(){
     return Column(
       children: [
+        MapText(),
         locationInfoTitle(),
         locationInfo(),
         locationInfoImage(),
@@ -65,12 +66,32 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
     );
   }
 
+Container MapText() {
+  return Container(
+    width: double.infinity,
+    decoration: BoxDecoration(color: isDarkMode ? baseAppCervena : baseAppModra),
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 8, top: 8),
+      child: Text(
+        "MAPA",
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          decorationColor: isDarkMode ? Colors.black : Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 18,
+          color: isDarkMode ? Colors.black : Colors.white,
+        ),
+      ),
+    ),
+  );
+}
   Stack mapView(){
     var borderRadius = BorderRadius.only(topLeft: Radius.circular(24.0), topRight: Radius.circular(24.0));
     return Stack(
       children: [
         map(),
         slideUpPanel(borderRadius),
+        MapText(),
         locationGiven ? floatingButtonLocationGiven() : floatingButtonLocationNotGiven(),
         ],
     );

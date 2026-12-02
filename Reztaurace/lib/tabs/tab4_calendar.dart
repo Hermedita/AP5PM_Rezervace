@@ -109,8 +109,29 @@ class Kalendar extends StatefulWidget{
         valueListenable: selectedRestaurant,
         builder: (context, restaurants, _){
           if (restaurants == null) {
-            return const Center(
-                child: Text('Vyberte restauraci na mapě'));
+            return Column(
+                children:[
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(color: isDarkMode ? baseAppCervena : baseAppModra),
+                  child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8, top: 8),
+                  child: Text(
+                    "KALENDÁŘ",
+                    textAlign: TextAlign.center,
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: isDarkMode ? Colors.black : Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                        backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                        color: isDarkMode ? Colors.black : Colors.white
+                  ),
+                ),
+              ),
+            ),
+            const Expanded(child: Center(child: Text('Vyberte restauraci na mapě'),)),
+          ]);
           }
           return ListView(
             children: [
