@@ -14,6 +14,7 @@ import 'package:reztaurace/models/restaurant.dart';
 
 import 'package:reztaurace/darkMode/setMode.dart';
 import 'package:reztaurace/data/map_data.dart';
+import 'package:reztaurace/data/lang_data.dart';
 
 import '../models/openingDay_enum.dart';
 
@@ -121,7 +122,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
           })
         },
         child: Text(
-          "Přejít na mapu",
+          (lang == languages[0]) ? cs_lang_data["goToMap"] : en_lang_data["goToMap"],
           style: TextStyle(
               color: Colors.white,
               fontSize: 21
@@ -139,7 +140,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
         ),
       onPressed:() => getLocationPermission(true),
       child: Text(
-        "Sdílet polohu",
+        (lang == languages[0]) ? cs_lang_data["shareLocation"] : en_lang_data["shareLocation"],
         style: TextStyle(
             color: Colors.black,
             fontSize: 21
@@ -167,7 +168,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
         padding: const EdgeInsets.all(8.0),
         child: Text(
           textAlign: TextAlign.center,
-          "Pro použití mapy můžete poskytnout informace o své polohu nebo můžete rovnou mapu zobrazit.",
+          (lang == languages[0]) ? cs_lang_data["noPermissionInfo"] : en_lang_data["noPermissionInfo"],
           style: TextStyle(
               fontSize: 20
           ),
@@ -181,7 +182,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Text(
-          "Údaje o poloze",
+          (lang == languages[0]) ? cs_lang_data["locationInfo"] : en_lang_data["locationInfo"],
           style: TextStyle(
               fontSize: 32,
               fontWeight: FontWeight.bold
@@ -263,7 +264,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
         children: [
           SizedBox(width: 20,),
           Text(
-            "Adresa: ",
+          (lang == languages[0]) ? cs_lang_data["address"] : en_lang_data["address"],
             style: TextStyle(
               fontSize: 26
             )
@@ -283,13 +284,14 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          "Dnešní otevírací doba: ",
-           style: TextStyle(fontSize: 24)
+          (lang == languages[0]) ? cs_lang_data["todaysOpeningHours"] : en_lang_data["todaysOpeningHours"],
+          //"Dnešní otevírací doba: ",
+            style: TextStyle(fontSize: 24),
+            softWrap: true,
         ),
         Text(
           _todayHours(restaurant),
           style: TextStyle(fontSize: 24),
-          softWrap: true,
         ),
       ],
     );
@@ -304,7 +306,7 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
             children: [
               Center(
                 child: Text(
-                  "Popis:",
+                  (lang == languages[0]) ? cs_lang_data["description"] : en_lang_data["description"],
                   style: TextStyle(
                     fontSize: 24),
                   ),

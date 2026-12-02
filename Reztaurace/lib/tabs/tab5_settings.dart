@@ -8,10 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 class Nastaveni extends StatefulWidget{
   const Nastaveni({
     super.key,
-    required this.toggleMode
+    required this.toggleMode,
+    required this.toggleLanguage
     });
 
     final void Function() toggleMode;
+    final void Function() toggleLanguage;
 
   @override
   State<Nastaveni> createState() => _NastaveniState();
@@ -23,9 +25,9 @@ class _NastaveniState extends State<Nastaveni> {
   void initState(){
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => themeMode());
+    WidgetsBinding.instance.addPostFrameCallback((_) => retrieveLanguage());
   }
 
-  String lang = languages[0];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,6 +81,21 @@ Container NastaveniText() {
   );
 }
 
+  Future<void> retrieveLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    if(prefs.getString("language") != null){
+      if(prefs.getString("language") == "cs"){
+        setState(() {
+          lang = languages[0];
+        });
+      }else{
+        setState(() {
+          lang = languages[1];
+        });
+      }
+    }
+  }
+
   Padding darkModeSettings() {
     return Padding(
           padding: const EdgeInsets.only(left: 10.0, top: 10.0),
@@ -113,7 +130,7 @@ Container NastaveniText() {
       children: [
         SizedBox(height: 3),
         Text(
-          "Tmavý režim",
+          (lang == languages[0]) ? cs_lang_data["darkMode"] : en_lang_data["darkMode"],
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold
@@ -184,7 +201,7 @@ Container NastaveniText() {
       children: [
         SizedBox(height: 8),
         Text(
-          "Jazyk",
+            (lang == languages[0]) ? cs_lang_data["language"] : en_lang_data["language"],
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold
@@ -215,6 +232,7 @@ Container NastaveniText() {
           onChanged: (String? newLang){
             setState((){
               lang = newLang!;
+              widget.toggleLanguage();
             }
           );
         })
