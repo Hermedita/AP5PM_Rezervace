@@ -3,6 +3,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:reztaurace/data/map_data.dart';
 import 'package:reztaurace/widgets/map.dart';
 import '../data/restaurant_data.dart';
+import '../data/themes/colors.dart';
 import '../states/state_restaurant.dart';
 
 import '../widgets/slideshow.dart';
@@ -19,14 +20,41 @@ class Home extends StatelessWidget {
     return ListView(
       children: [
         //child 1 - title text
-        const Padding(
-          padding: EdgeInsets.all(16),
-          child: Text(
-              textAlign: TextAlign.center,
-              "Domovská stránka"),
+        Container(
+            decoration: BoxDecoration(
+              color: isDarkMode ? baseAppCervena : baseAppModra),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                "Vítejte v Reztauraci!",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 25,
+                    backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                    color: isDarkMode ? Colors.black : Colors.white
+                  ),),
+              ),
+        ),
+        Container(
+            decoration: BoxDecoration(
+              color: isDarkMode ? baseAppCervena : baseAppModra),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                "Kam si dneska zajdete?",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    //fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                    color: isDarkMode ? Colors.black : Colors.white
+                  ),),
+              ),
         ),
 
         //child 2 - round icons
+        const Padding(padding: EdgeInsets.all(16),),
         RowList(
           items: [
             CircleListItem(
@@ -47,10 +75,14 @@ class Home extends StatelessWidget {
           ],
         ),
         const Padding(
-          padding: EdgeInsets.all(20),
+          padding: EdgeInsets.all(14),
           child: Text(
-              textAlign: TextAlign.left,
-              "Explore"),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+              "Prozkoumejte restaurace"),
         ),
 
         //child 3 - slideshow
@@ -77,8 +109,30 @@ class Home extends StatelessWidget {
         ),
 
         //child 4 - menulist with restaurantid
-        const Padding(padding: EdgeInsets.all(20),child: Text("Na co máte chuť?")),
-        RandomMenuItemsRow(onItemTap: (menuitem, restaurantId) {},)
+        const Padding(
+          padding: EdgeInsets.all(14),
+          child: Text(
+            style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+            "Na co máte chuť?",
+            textAlign: TextAlign.center
+          )
+        ),
+        RandomMenuItemsRow(
+          onItemTap: (menuitem, restaurantId) {
+              final restaurant = restaurants.firstWhere((r) => r.id.toString() == restaurantId,);
+              selectedRestaurant.value = restaurant;
+              DefaultTabController.of(context).animateTo(2);
+              if(restaurantLatLng == null && showMap == false){
+                restaurantLatLng = LatLng(restaurant.lat, restaurant.lng);
+              }else{
+                mapController.move(LatLng(restaurant.lat, restaurant.lng), 13.0);
+              }
+          },
+
+        )
       ],
     );
   }

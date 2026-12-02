@@ -284,12 +284,12 @@ class _MapaRestauraciState extends State<MapaRestauraci> {
       children: [
         Text(
           "Dnešní otevírací doba: ",
-            style: TextStyle(
-              fontSize: 24)
+           style: TextStyle(fontSize: 24)
         ),
         Text(
           _todayHours(restaurant),
           style: TextStyle(fontSize: 24),
+          softWrap: true,
         ),
       ],
     );

@@ -15,6 +15,8 @@ import 'package:reztaurace/states/state_timeslot.dart';
 
 import 'package:reztaurace/darkMode/setMode.dart';
 
+import '../data/themes/colors.dart';
+
 class Kalendar extends StatefulWidget{
   const Kalendar({super.key});
 
@@ -112,19 +114,41 @@ class Kalendar extends StatefulWidget{
           }
           return ListView(
             children: [
-            //child 0 - uvitaci text
-              Padding(
-                padding: const EdgeInsets.all(16),
+            //child 1 - name of the restaurant
+            Container(
+              decoration: BoxDecoration(
+                color: isDarkMode ? baseAppCervena : baseAppModra),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12, top: 8),
+                child: Text(
+                  restaurants.name,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 25,
+                      backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                      color: isDarkMode ? Colors.black : Colors.white
+                    ),),
+                ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: isDarkMode ? baseAppCervena : baseAppModra),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
                   "Přidejte si návštěvu do kalendáře!",
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                  style: TextStyle(
+                      fontStyle: FontStyle.italic,
+                      fontSize: 17,
+                      backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                      color: isDarkMode ? Colors.black : Colors.white
+                    ),),
                 ),
-              //child 1 - name of the restaurant
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(restaurants.name, textAlign: TextAlign.center),),
+            ),
+            const Padding(padding: EdgeInsets.all(16),),
+
               //child 2 - calendar
               //TODO: kalendar vizualne
               if (_loading_active) const Center(child: CircularProgressIndicator()),
@@ -136,8 +160,8 @@ class Kalendar extends StatefulWidget{
                   children: _days.map((d) => Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                    selectedColor: isDarkMode ? const Color.fromARGB(255, 110, 37, 37) : const Color.fromARGB(255, 227, 144, 29),
-                    backgroundColor: isDarkMode ? const Color.fromARGB(255, 186, 103, 103) : const Color.fromARGB(255, 165, 98, 0),
+                    selectedColor: isDarkMode ? titlesUglyCervena : choiceModraDarker,
+                    backgroundColor: isDarkMode ? choiceCervena : choiceModra,
                       label: Text('${d.day}.${d.month}.'),
                       selected: _day != null && _sameDay(d, _day!),
                       onSelected: (_) => setState(() {
