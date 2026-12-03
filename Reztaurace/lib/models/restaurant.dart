@@ -8,7 +8,8 @@ class Restaurant {
   final double lng;
   final String place;
   final String phone;
-  final String description;
+  final String csDescription;
+  final String enDescription;
   final List<OpeningHour> openingHours;
 
   const Restaurant({
@@ -19,7 +20,8 @@ class Restaurant {
     required this.lng,
     required this.place,
     required this.phone,
-    required this.description,
+    required this.csDescription,
+    required this.enDescription,
     required this.openingHours,
   });
 }

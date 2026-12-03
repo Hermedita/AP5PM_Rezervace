@@ -12,7 +12,8 @@ const restaurants = [
     lng: 17.668961,
     place: 'Zlín',
     phone: '+420 123 456 789',
-    description: 'Pizzerie, "Přijďte k nám na pizzu! Jsme nejlepší pizzerie ve Zlínském kraji! Nabízíme velkou škálu pizz z lokálních ingrediencí."',
+    csDescription: 'Pizzerie, "Přijďte k nám na pizzu! Jsme nejlepší pizzerie ve Zlínském kraji! Nabízíme velkou škálu pizz z lokálních ingrediencí."',
+    enDescription: 'Pizzeria, "Come visit us for pizza! We\'re the best pizzeria in Zlín region! We offer a lot of pizzas from local ingredients."',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
@@ -31,7 +32,8 @@ const restaurants = [
     lng: 14.542926,
     place: 'Rudolfov',
     phone: '+420 234 567 890',
-    description: 'Pasta, "Přijďte na tradiční těstovinové speciality ze všech koutů Itálie! S námi projdete od překrásných břehů Sicílie až po milánskou architekturu!"',
+    csDescription: 'Pasta, "Přijďte na tradiční těstovinové speciality ze všech koutů Itálie! S námi projdete od překrásných břehů Sicílie až po milánskou architekturu!"',
+    enDescription: 'Pasta, "Come and taste traditional pasta specialties from every corner of Italy! You\'ll sail from the coasts of Sicily to Milanese architecture!"',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 12, minute: 0), to: TimeOfDay(hour: 15, minute: 0)),
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 12, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
@@ -50,7 +52,8 @@ const restaurants = [
     lng: 16.606836,
     place: 'Brno',
     phone: '+420 345 678 901 ',
-    description: 'Francie, "Nabízíme luxusní pokrmy z francouzské kuchyně, které jste doposud neviděli. Kombinace nejznámějších francouzských pokrmů Vás zaručeně ohromí!"',
+    csDescription: 'Francie, "Nabízíme luxusní pokrmy z francouzské kuchyně, které jste doposud neviděli. Kombinace nejznámějších francouzských pokrmů Vás zaručeně ohromí!"',
+    enDescription: 'French, "We offer luxurious French cuisine that you haven\'t seen before. The combination of the most popular French dishes will astound you!"',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
@@ -69,7 +72,8 @@ const restaurants = [
     lng: 17.875650,
     place: 'Slavičín',
     phone: '+420 456 789 012 ',
-    description: 'Čína, "Přijďte získat nový pohled na tradiční čínskou kuchyni ve formě nově vzniklých verzí tradičních pokrmů jako je Kung-Pao nebo Baozi!"',
+    csDescription: 'Čína, "Přijďte získat nový pohled na tradiční čínskou kuchyni ve formě nově vzniklých verzí tradičních pokrmů jako je Kung-Pao nebo Baozi!"',
+    enDescription: 'Chinese, "Visit us to get a new view of a traditional chinese cuisine in the form of new versions of traditional dishes such as Kung-Pao or Baozi!"',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 11, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
@@ -88,7 +92,8 @@ const restaurants = [
     lng: 17.404065,
     place: 'Kroměříž',
     phone: '+420 567 891 234 ',
-    description: 'Indie, "Naše kuchyně nabízí klasické indické jídla společně s možností výběru naší nejpálivější omáčky, která je výzvou i pro ty nejsilnější. "',
+    csDescription: 'Indie, "Naše kuchyně nabízí klasické indické jídla společně s možností výběru naší nejpálivější omáčky, která je výzvou i pro ty nejsilnější."',
+    enDescription: 'Indie, "We offer classic Indian cuisine alongside the option to choose our special extremely spicy sauce that will be a challenge even to the strongest eaters."',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 2, minute: 0), to: TimeOfDay(hour: 12, minute: 0)),
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 2, minute: 0), to: TimeOfDay(hour: 12, minute: 0)),
@@ -104,7 +109,8 @@ const restaurants = [
     lng: 17.5399188,
     place: 'Otrokovice',
     phone: '+420 678 912 345 ',
-    description: 'Japonsko, "Nabízíme velkou škálu japonských jídel, kde společně s nejznámějšími specialitami jako jediní v Česku nabízíme řádně připravenou rybu Fugu!"',
+    csDescription: 'Japonsko, "Nabízíme velkou škálu japonských jídel, kde společně s nejznámějšími specialitami jako jediní v Česku nabízíme řádně připravenou rybu Fugu!"',
+    enDescription: 'Japanese, "We offer a wide range of Japanese dishes. Alongside the most well-known specialties, we are the only place in the Czech Rupblic to offer properly prepared Fugu fish!."',
     openingHours: [
       OpeningHour(day: Day.UT, from: TimeOfDay(hour: 12, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
       OpeningHour(day: Day.ST, from: TimeOfDay(hour: 13, minute: 0), to: TimeOfDay(hour: 22, minute: 0)),
@@ -121,7 +127,8 @@ const restaurants = [
     lng: 17.854242,
     place: 'Vizovice',
     phone: '+420 789 123 456 ',
-    description: 'Kebab, "Přijďte ochutnat největší kebab v České republice! Zároveň podáváme i naše speciality, které kombinují kebab s českou kuchyní!"',
+    csDescription: 'Kebab, "Přijďte ochutnat největší kebab v České republice! Zároveň podáváme i naše speciality, které kombinují kebab s českou kuchyní!"',
+    enDescription: 'Kebab, "Visit us to get a taste of the biggest kebab in the Czech Republic! We also offer our own specialties, which combine kebab with the Czech cuisine!"',
     openingHours: [
       OpeningHour(day: Day.PO, from: TimeOfDay(hour: 15, minute: 0), to: TimeOfDay(hour: 18, minute: 0)),
       OpeningHour(day: Day.ST, from: TimeOfDay(hour: 15, minute: 0), to: TimeOfDay(hour: 18, minute: 0)),
@@ -138,7 +145,8 @@ const restaurants = [
     lng: 18.266189256633883,
     place: 'Ostrava',
     phone: '+420 712 433 450 ',
-    description: 'Bistro, "Ostravské bistro poskytující posezení v hlavní budově České Televize. Přijďte k nám ochutnat tradiční české jídla."',
+    csDescription: 'Bistro, "Ostravské bistro poskytující posezení v hlavní budově České Televize. Přijďte k nám ochutnat tradiční české jídla."',
+    enDescription: 'Bistro, "A bistro in Ostrava offering seating area in the main building of Česká Televize. Visit us to get a taste of traditional Czech dishes."',
     openingHours: [
       OpeningHour(day: Day.ST, from: TimeOfDay(hour: 2, minute: 0), to: TimeOfDay(hour: 02, minute: 45)),
       OpeningHour(day: Day.PA, from: TimeOfDay(hour: 0, minute: 0), to: TimeOfDay(hour: 23, minute: 59)),

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:reztaurace/data/lang_data.dart';
 import 'package:reztaurace/data/map_data.dart';
 import 'package:reztaurace/widgets/map.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../data/restaurant_data.dart';
 import '../data/themes/colors.dart';
 import '../states/state_restaurant.dart';
@@ -11,11 +13,37 @@ import '../widgets/circle_list_item.dart';
 import '../widgets/menuitem_slideshow.dart';
 import 'package:reztaurace/darkMode/setMode.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
+  State<Home> createState() => _HomeState();
+  }
 
+class _HomeState extends State<Home> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => retrieveThemeMode());
+    WidgetsBinding.instance.addPostFrameCallback((_) => retrieveLanguage());
+  }
+
+  Future<void> retrieveLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    if(prefs.getString("language") != null){
+      if(prefs.getString("language") == "cs"){
+        setState(() {
+          lang = languages[0];
+        });
+      }else{
+        setState(() {
+          lang = languages[1];
+        });
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListView(
       children: [
@@ -26,15 +54,16 @@ class Home extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                "Vítejte v Reztauraci!",
+                (lang == languages[0]) ? cs_lang_data["welcomeToReztaurace"] : en_lang_data["welcomeToReztaurace"],
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 25,
-                    backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
-                    color: isDarkMode ? Colors.black : Colors.white
-                  ),),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 25,
+                        backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
+                        color: isDarkMode ? Colors.black : Colors.white
+                      ),
               ),
+            ),
         ),
         Container(
             decoration: BoxDecoration(
@@ -42,7 +71,7 @@ class Home extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                "Kam si dneska zajdete?",
+                (lang == languages[0]) ? cs_lang_data["whereWillYouGoToday"] : en_lang_data["whereWillYouGoToday"],
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     //fontWeight: FontWeight.bold,
@@ -74,7 +103,7 @@ class Home extends StatelessWidget {
                 }),
           ],
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.all(14),
           child: Text(
               style: TextStyle(
@@ -82,7 +111,7 @@ class Home extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
-              "Prozkoumejte restaurace"),
+              (lang == languages[0]) ? cs_lang_data["exploreRestaurants"] : en_lang_data["exploreRestaurants"]),
         ),
 
         //child 3 - slideshow
@@ -109,14 +138,14 @@ class Home extends StatelessWidget {
         ),
 
         //child 4 - menulist with restaurantid
-        const Padding(
+        Padding(
           padding: EdgeInsets.all(14),
           child: Text(
             style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
-            "Na co máte chuť?",
+              (lang == languages[0]) ? cs_lang_data["homepageMood"] : en_lang_data["homepageMood"],
             textAlign: TextAlign.center
           )
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:device_calendar_plus/device_calendar_plus.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:reztaurace/data/lang_data.dart';
 
 import 'package:reztaurace/data/timeslot_data.dart';
 //models
@@ -120,7 +121,7 @@ class Kalendar extends StatefulWidget{
                   child: Padding(
                   padding: const EdgeInsets.only(bottom: 8, top: 8),
                   child: Text(
-                    "KALENDÁŘ",
+                    (lang == languages[0]) ? cs_lang_data["calendar"] : en_lang_data["calendar"],
                     textAlign: TextAlign.center,
                       style: TextStyle(
                         decoration: TextDecoration.underline,
@@ -133,7 +134,7 @@ class Kalendar extends StatefulWidget{
                 ),
               ),
             ),
-            const Expanded(child: Center(child: Text('Vyberte restauraci na mapě'),)),
+            Expanded(child: Center(child: Text((lang == languages[0]) ? cs_lang_data["showOnMap"] : en_lang_data["showOnMap"]),)),
           ]);
           }
           return ListView(
@@ -161,7 +162,7 @@ class Kalendar extends StatefulWidget{
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
-                  "Přidejte si návštěvu do kalendáře!",
+                  (lang == languages[0]) ? cs_lang_data["addToCalendar"] : en_lang_data["addToCalendar"],
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       fontStyle: FontStyle.italic,
@@ -238,17 +239,23 @@ class Kalendar extends StatefulWidget{
                   ),
                 ],
               ),
-              //child 4 - btn write into calendar
-              ValueListenableBuilder<Timeslot?>(
-                valueListenable: selectedTimeSlot,
-                builder: (context, slot, _) => CalendarWriteButton(
-                  restaurants: restaurants,
-                  timeslot: slot,
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  //child 4 - btn call into restaurant
+                  CallButton(phone: restaurants.phone),
+                  SizedBox(width: 10),
+                  //child 5 - btn write into calendar
+                  ValueListenableBuilder<Timeslot?>(
+                    valueListenable: selectedTimeSlot,
+                    builder: (context, slot, _) => CalendarWriteButton(
+                      restaurants: restaurants,
+                      timeslot: slot,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 5),
-              //child 5 - btn call into restaurant
-              CallButton(phone: restaurants.phone),
+              SizedBox(height: 20)
             ],
           );
         }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reztaurace/data/lang_data.dart';
 import '../models/menuItem.dart';
 
 class MenuListItem {
@@ -68,8 +69,9 @@ class MenuRowList extends StatelessWidget{
                       decorationStyle: TextDecorationStyle.solid),
                     ),
                   Text(
-                    menu.description,
-                    softWrap: true),
+                      (lang == languages[0]) ? menu.csDescription : menu.enDescription,
+                      softWrap: true
+                  ),
                   ],
                 )
               ),

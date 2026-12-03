@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reztaurace/darkMode/setMode.dart';
 import 'package:reztaurace/data/lang_data.dart';
 import 'package:reztaurace/data/themes/app_themes.dart';
 import 'package:reztaurace/data/themes/colors.dart';
@@ -103,7 +104,7 @@ class _TabManagerState extends State<TabManager> {
                 )
               ),
               child: TabBar(
-                  indicatorColor: Colors.green,
+                  indicatorColor: isDarkMode ? baseAppCervena : baseAppModra,
                   tabs: [
                     Tab(icon: Icon(Icons.home)),
                     Tab(icon: Icon(Icons.food_bank)),

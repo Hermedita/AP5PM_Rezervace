@@ -4,6 +4,8 @@ import 'package:device_calendar_plus/device_calendar_plus.dart';
 import 'package:reztaurace/models/restaurant.dart';
 import 'package:reztaurace/models/timeSlot.dart';
 
+import 'package:reztaurace/data/lang_data.dart';
+
 
 class CalendarWriteButton extends StatelessWidget{
   final Restaurant restaurants;
@@ -26,7 +28,7 @@ class CalendarWriteButton extends StatelessWidget{
         return;
     }
     await plugin.createEvent(
-      title: 'Návštěva restaurace ${restaurants.name}',
+      title: (lang == languages[0] ? cs_lang_data["restaurantVisit"] : en_lang_data["restaurantVisit"]) + ' ${restaurants.name}',
       //DateTime (Y, M,D, H,M)
       startDate: slot.from,
       endDate: slot.end,
@@ -35,14 +37,14 @@ class CalendarWriteButton extends StatelessWidget{
 
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Připomínka vytvořena')),
+        SnackBar(content: Text((lang == languages[0] ? cs_lang_data["notificationCreated"] : en_lang_data["notificationCreated"]))),
       );
     }
   } catch (e) {
     debugPrint('createEvent failed: $e');
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nepodařilo se vytvořit připomínku')),
+        SnackBar(content: Text((lang == languages[0] ? cs_lang_data["notificationNotCreated"] : en_lang_data["notificationNotCreated"]))),
       );
     }
   }
@@ -61,7 +63,7 @@ class CalendarWriteButton extends StatelessWidget{
             textStyle: TextStyle(color: Colors.blueGrey,fontSize: 20)
         ),
         onPressed: timeslot == null ? null : () => _writeReminder(context), //restaurants[1].openingHours[2],
-        label: const Text("Vytvořit připomínku")
+        label: Text((lang == languages[0] ? cs_lang_data["createNotification"] : en_lang_data["createNotification"]))
     );
   }
 }

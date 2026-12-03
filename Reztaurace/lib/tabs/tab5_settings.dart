@@ -31,7 +31,6 @@ class _NastaveniState extends State<Nastaveni> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //appBar: appBar(),
         body: settingsBody()
     );
   }
@@ -68,7 +67,7 @@ Container NastaveniText() {
     child: Padding(
       padding: const EdgeInsets.only(bottom: 8, top: 8),
       child: Text(
-        "NASTAVENÍ",
+        (lang == languages[0]) ? cs_lang_data["settings"] : en_lang_data["settings"],
         textAlign: TextAlign.center,
         style: TextStyle(
           decorationColor: isDarkMode ? Colors.black : Colors.white,

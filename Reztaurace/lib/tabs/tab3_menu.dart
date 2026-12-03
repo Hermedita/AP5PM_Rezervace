@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reztaurace/data/lang_data.dart';
 import 'package:reztaurace/data/menuItem_data.dart';
 import 'package:reztaurace/data/restaurant_data.dart';
 import 'package:reztaurace/widgets/menu_list_item.dart';
@@ -53,10 +54,10 @@ class Menu extends StatefulWidget{
    //oteviraci doba
    String _cas(TimeOfDay t) => '${t.hour}:${t.minute.toString().padLeft(2, '0')}';
 
-   List<(String, String)> vsechnyHodiny(Restaurant r){
+   List<(String, dynamic)> vsechnyHodiny(Restaurant r){
       return Day.values.map((day){
         final den = r.openingHours.where((o) => o.day == day);
-        final text = den.isEmpty ? "Zavřeno" : den.map((h) => '${_cas(h.from)} – ${_cas(h.to)}').join(", ");
+        final text = den.isEmpty ? (lang == languages[0]) ? cs_lang_data["closed"] : en_lang_data["closed"] : den.map((h) => '${_cas(h.from)} – ${_cas(h.to)}').join(", ");
         return (day.name, text);
       }).toList();
    }
@@ -90,9 +91,9 @@ class Menu extends StatefulWidget{
                 ),
               ),
             ),
-            const Expanded(
+            Expanded(
               child: Center(
-                child: Text('Vyberte restauraci na mapě', textAlign: TextAlign.center),
+                child: Text((lang == languages[0]) ? cs_lang_data["showOnMap"] : en_lang_data["showOnMap"], textAlign: TextAlign.center),
               ),
             ),
           ],
@@ -128,7 +129,7 @@ class Menu extends StatefulWidget{
           decoration: BoxDecoration(color: isDarkMode ? baseAppCervena : baseAppModra),
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: Text("Otevírací doba:",
+            child: Text((lang == languages[0]) ? cs_lang_data["openingHours"] : en_lang_data["openingHours"],
             style: TextStyle(
                 decorationColor: isDarkMode ? Colors.black : Colors.white,
                 fontWeight: FontWeight.bold,

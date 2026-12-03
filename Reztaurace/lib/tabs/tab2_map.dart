@@ -73,7 +73,7 @@ Container MapText() {
     child: Padding(
       padding: const EdgeInsets.only(bottom: 8, top: 8),
       child: Text(
-        "MAPA",
+        (lang == languages[0]) ? cs_lang_data["map"] : en_lang_data["map"],
         textAlign: TextAlign.center,
         style: TextStyle(
           decorationColor: isDarkMode ? Colors.black : Colors.white,
@@ -97,11 +97,11 @@ Container MapText() {
     );
   }
 
-  Padding floatingButtonLocationNotGiven() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8.0, left: 8.0),
+  Container floatingButtonLocationNotGiven() {
+    return Container(
+      margin: const EdgeInsets.only(top: 50.0, left: 8.0),
       child: FloatingActionButton(
-        backgroundColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
+        backgroundColor: isDarkMode ? titlesUglyCervena : titlesSvetleModra,
         onPressed: () => {
           setState(() {
             showMap = false;
@@ -113,11 +113,11 @@ Container MapText() {
     );
   }
 
-  Padding floatingButtonLocationGiven() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8.0, left: 8.0),
+  Container floatingButtonLocationGiven() {
+    return Container(
+      margin: const EdgeInsets.only(top: 50.0, left: 8.0),
       child: FloatingActionButton(
-        backgroundColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
+        backgroundColor: isDarkMode ? titlesUglyCervena : titlesSvetleModra,
         onPressed: () => {
           setState(() {
             mapController.move(LatLng(initialLatitude, initialLongitude), zoom);
@@ -219,7 +219,8 @@ Container MapText() {
       backdropEnabled: true,
       borderRadius: borderRadius,
       collapsed: collapsedPanel(),
-      panel: changeRestaurant(),
+      panelBuilder: (ScrollController sc) => changeRestaurant(sc),
+      maxHeight: MediaQuery.sizeOf(context).height * 0.66,
     );
   }
 
@@ -234,28 +235,28 @@ Container MapText() {
     );
   }
 
-  ValueListenableBuilder<Restaurant?> changeRestaurant() {
+  ValueListenableBuilder<Restaurant?> changeRestaurant(ScrollController sc) {
     return ValueListenableBuilder<Restaurant?>(
         valueListenable: selectedRestaurant,
         builder: (context, restaurant, _){
           if (restaurant == null) {
-            return const Center(child: Text('Vyberte restauraci na mapě'));
+            return Center(child: Text((lang == languages[0]) ? cs_lang_data["showOnMap"] : en_lang_data["showOnMap"]));
           }
           restaurantLatLng = LatLng(restaurant.lat, restaurant.lng);
-          return Center(
-            child: Column(
-              children: [
-              restaurantNameRow(restaurant),
-              SizedBox(height: 20),
-              addressRow(restaurant),
-              SizedBox(height: 20),
-              openingHoursRow(restaurant),
-              SizedBox(height: 20),
-              descriptionRow(restaurant),
-              SizedBox(height: 20),
-              buttonRow(restaurant),
-            ],
-          ),
+          return ListView(
+            controller: sc,
+            physics: AlwaysScrollableScrollPhysics(),
+            children: [
+            restaurantNameRow(restaurant),
+            SizedBox(height: 20),
+            addressRow(restaurant),
+            SizedBox(height: 20),
+            openingHoursRow(restaurant),
+            SizedBox(height: 20),
+            descriptionRow(restaurant),
+            SizedBox(height: 20),
+            buttonRow(restaurant),
+          ],
         );
       },
     );
@@ -304,16 +305,22 @@ Container MapText() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          (lang == languages[0]) ? cs_lang_data["todaysOpeningHours"] : en_lang_data["todaysOpeningHours"],
-          //"Dnešní otevírací doba: ",
-            style: TextStyle(fontSize: 24),
-            softWrap: true,
-        ),
-        Text(
-          _todayHours(restaurant),
-          style: TextStyle(fontSize: 24),
-        ),
+        Column(
+          children: [
+            Text(
+              (lang == languages[0]) ? cs_lang_data["todaysOpeningHours"] : en_lang_data["todaysOpeningHours"],
+              //"Dnešní otevírací doba: ",
+              style: TextStyle(fontSize: 24),
+              softWrap: true,
+            ),
+            Text(
+              _todayHours(restaurant),
+              style: TextStyle(
+                  fontSize: 24
+              ),
+            ),
+          ],
+        )
       ],
     );
   }
@@ -335,7 +342,7 @@ Container MapText() {
               Padding(
                 padding: const EdgeInsets.only(left: 20.0, right: 20.0),
                 child: Text(
-                  restaurant.description,
+                  (lang == languages[0]) ? restaurant.csDescription : restaurant.enDescription,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                   fontSize: 20),
@@ -371,17 +378,16 @@ Container MapText() {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        backgroundColor: Colors.black,
+        backgroundColor: isDarkMode ? Colors.white : Colors.black,
         minimumSize: Size(105, 60),
         iconSize: 40,
-        iconColor: Colors.white,
+        iconColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
         textStyle: TextStyle(
-          color: Colors.white,
           fontSize: 20)
         ),
       icon: const Icon(Icons.menu_book),
       onPressed: () => { DefaultTabController.of(context).animateTo(2)},
-      label: const Text("Menu", style: TextStyle(color: Colors.white)),
+      label: Text("Menu", style: TextStyle(color: isDarkMode ? Colors.grey.shade900 : Colors.white)),
     );
   }
 
@@ -389,7 +395,7 @@ Container MapText() {
   String _todayHours(Restaurant r) {
       final today = Day.values[DateTime.now().weekday - 1]; // enum order PO, UT, ST, CT, PA, SO, NE
       final matches = r.openingHours.where((o) => o.day == today);
-        if (matches.isEmpty) return 'Dnes zavřeno';
+        if (matches.isEmpty) return (lang == languages[0]) ? cs_lang_data["closedToday"] : en_lang_data["closedToday"];
         final h = matches.first;
       String f(TimeOfDay t) => '${t.hour}:${t.minute.toString().padLeft(2, '0')}';
       return '${f(h.from)} – ${f(h.to)}';

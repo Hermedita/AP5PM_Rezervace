@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reztaurace/darkMode/setMode.dart';
 import 'package:reztaurace/data/lang_data.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,14 +23,13 @@ class CallButton extends StatelessWidget{
         backgroundColor: Colors.green,
         minimumSize: Size(105, 60),
         iconSize: 40,
-        iconColor: Colors.white,
+        iconColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
         textStyle: TextStyle(
-          color: Colors.white,
           fontSize: 20
         )
       ),
       onPressed: phone.isEmpty ? null : () => _makePhoneCall(context),
-      label: Text((lang == languages[0]) ? cs_lang_data["call"] : en_lang_data["call"], style: const TextStyle(color: Colors.white))
+      label: Text((lang == languages[0]) ? cs_lang_data["call"] : en_lang_data["call"], style: TextStyle(color: isDarkMode ? Colors.grey.shade900 : Colors.white))
     );
   }
 }
