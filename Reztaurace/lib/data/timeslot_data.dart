@@ -3,14 +3,14 @@ import '../models/restaurant.dart';
 import '../models/openingDay_enum.dart';
 
 
-Future<List<Timeslot>> fetchTimeslots(Restaurant r) async {
+Future<List<Timeslot>> fetchTimeslots(Restaurant r, {int daysAhead = 365}) async {
   final slots = <Timeslot>[];
   final now = DateTime.now();
 
   String hm(DateTime d) =>
       '${d.hour}:${d.minute.toString().padLeft(2, '0')}';
 
-  for (var i = 0; i < 7; i++) {
+  for (var i = 0; i < daysAhead; i++) {
     final day = DateTime(now.year, now.month, now.day + i);
     final dayEnum = Day.values[day.weekday - 1];
     for (final oh in r.openingHours.where((o) => o.day == dayEnum)) {

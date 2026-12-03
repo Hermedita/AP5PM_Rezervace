@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:device_calendar_plus/device_calendar_plus.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:reztaurace/data/timeslot_data.dart';
 //models
@@ -16,6 +17,7 @@ import 'package:reztaurace/states/state_timeslot.dart';
 import 'package:reztaurace/darkMode/setMode.dart';
 
 import '../data/themes/colors.dart';
+import '../widgets/timeslot_calendar.dart';
 
 class Kalendar extends StatefulWidget{
   const Kalendar({super.key});
@@ -27,7 +29,7 @@ class Kalendar extends StatefulWidget{
     bool showCalendar = false;
     List<Timeslot> _slots = [];
     bool _loading_active = false;
-
+    bool _localeReady = false;
 
     static const _pageSize = 6;
       int _page = 0;
@@ -62,6 +64,7 @@ class Kalendar extends StatefulWidget{
     _getPermission();
     selectedRestaurant.addListener(_onRestaurantChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _onRestaurantChanged());
+    initializeDateFormatting('cs_CZ').then((_) {if (mounted) setState(() => _localeReady = true);});
     //retrieveThemeMode();
   }
 
@@ -168,13 +171,25 @@ class Kalendar extends StatefulWidget{
                     ),),
                 ),
             ),
-            const Padding(padding: EdgeInsets.all(16),),
+            //const Padding(padding: EdgeInsets.all(16),),
 
               //child 2 - calendar
-              //TODO: kalendar vizualne
+              TimeslotCalendar(
+                locale: _localeReady ? 'cs_CZ' : "en_US",
+                slots: _slots,
+                selectedDay: _day,
+                onDaySelected: (d) => setState(() {
+                  _day = d;
+                  _page = 0;
+                  selectedTimeSlot.value = null;
+                }),
+              ),
+
               if (_loading_active) const Center(child: CircularProgressIndicator()),
               //child 3 - btns with time avaliability
-              SingleChildScrollView(
+
+
+/*              SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
@@ -193,7 +208,7 @@ class Kalendar extends StatefulWidget{
                     ),
                   )).toList(),
                 ),
-              ),
+              ),*/
               ValueListenableBuilder<Timeslot?>(
                 valueListenable: selectedTimeSlot,
                 builder: (context, selected, _) => Padding(

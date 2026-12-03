@@ -42,6 +42,7 @@ dependencies:
   url_launcher: ^6.3.3
   device_calendar_plus: ^0.12.0
   geolocator: ^14.1.2
+  table_calendar: ^3.3.0
 
 dev_dependencies:
   flutter_test:
