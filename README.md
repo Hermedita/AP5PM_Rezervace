@@ -69,7 +69,7 @@ vytvoření pohyblivého panelu byl použit plugin ***sliding_up_panel***.
 2. V SDK Manageru nainstalujte ***Android SDK 37.0***
 3. Dále nainstalujte následující SDK Tools:
 - ***Android SDK Build Tools 37.0.0***
-- ***NDK (Side By Side) 28.0***
+- ***NDK (Side By Side) 28.2.13676358***
 - ***Android SDK Command-line Tools (latest)***
 - ***CMake 3.22.1***
 - ***Android Emulator***
