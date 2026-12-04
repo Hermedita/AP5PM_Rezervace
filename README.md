@@ -2,7 +2,10 @@
 Rezervační a restaurační aplikace, jejíž hlavní funkcí je umožnění nalezení
 nových a neobjevených restaurací a specialit v okolí uživatele.
 
-![App GIF](Reztaurace/assets/gifs/main.gif)
+![App GIF_1](Reztaurace/assets/gifs/main_p1.gif)
+![App GIF_2](Reztaurace/assets/gifs/main_p2.gif)
+![App GIF_3](Reztaurace/assets/gifs/main_p3.gif)
+![App GIF_4](Reztaurace/assets/gifs/main_p4.gif)
 
 ## Hlavní funkce
 - Přehled lokací s jejich fotkami a názvy
@@ -60,3 +63,40 @@ nativních funkcí, jako je lokace a kalendář byly použity pluginy
 a ***table_calendar***. Pro uložení dat do zařízení byl použit plugin
 ***shared_preferences***. Pro volání byl použit plugin ***url_launcher*** a pro
 vytvoření pohyblivého panelu byl použit plugin ***sliding_up_panel***.
+
+## Postup pro sestavení aplikace ze zdrojového kódu
+1. Nainstalujte si <a href="https://developer.android.com/studio">Android Studio</a>
+2. V SDK Manageru nainstalujte ***Android SDK 37.0***
+3. Dále nainstalujte následující SDK Tools:
+- ***Android SDK Build Tools 37.0.0***
+- ***NDK (Side By Side) 28.0***
+- ***Android SDK Command-line Tools (latest)***
+- ***CMake 3.22.1***
+- ***Android Emulator***
+- ***Android SDK Platform-Tools***
+4. Více informací a případný troubleshooting naleznete <a href="https://docs.flutter.dev/platform-integration/android/setup">ZDE</a>
+5. Vytvořte si nový Android emulator s ***API 37.0***
+6. Nainstalujte si Flutter podle <a href="https://docs.flutter.dev/install/manual">manuálu</a>
+7. Po úspěšné instalaci a kontrole Flutter instalace pomocí `flutter doctor` otevřete
+projekt
+8. Před spuštěním v Emulatoru je nutné pro Flutter verze ***>3.47.9*** kliknout na ***main*** v horní liště
+=> ***Edit Configurations...*** a do ***Additional run args*** dodat následující parametr: 
+`--android-skip-build-dependency-validation`
+9. Pro spuštění aplikace v Emulatoru nejdříve zapněte emulator, následně na horní liště
+vyberte "*název_emulatoru*(mobile)"
+
+## Postup pro spuštění aplikace
+1. Otevřete nastavení telefonu a vyhledejte "Instalovat neznámé aplikace"
+2. Mezi aplikacemi najděte prohlížeč, ze kterého budete aplikaci stahovat (např. Chrome)
+3. U tohoto prohlížeče vyberte možnost "Povolit"
+4. Stáhněte si aplikaci .apk
+5. V souborech ji najděte a klikněte na ni
+6. Postupujte podle pokynů na obrazovce
+7. Po úspěšné instalaci můžete aplikaci spustit z domovské stránky Vašeho telefonu
+
+## Rozdělení práce
+| Práce     | Tomáš                                                                    | Dorien                                                                                             |
+|-----------|--------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| Obrazovky | Mapa, nastavení                                                          | Hlavní stránka, menu, kalendář                                                                     |
+| Backend   | Barvy, jazyk, tmavý režim, některá data, mapa, README a oprávnění lokace | Veškerý kalendář, modely restaurace, logika stavů, menu a jejich data, ikona a oprávnění kalendáře |
+| Frontend  | Viz. obrazovky                                                           | Viz. obrazovky                                                                                     |
