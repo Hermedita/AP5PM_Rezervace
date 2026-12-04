@@ -74,7 +74,6 @@ class _HomeState extends State<Home> {
                 (lang == languages[0]) ? cs_lang_data["whereWillYouGoToday"] : en_lang_data["whereWillYouGoToday"],
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    //fontWeight: FontWeight.bold,
                     fontSize: 18,
                     backgroundColor: isDarkMode ? baseAppCervena : baseAppModra,
                     color: isDarkMode ? Colors.black : Colors.white

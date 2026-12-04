@@ -132,7 +132,6 @@ class _ImageSlideshowState extends State<ImageSlideshow> {
                         ),
                       ),
                   ],
-
                 ),
               );
             },

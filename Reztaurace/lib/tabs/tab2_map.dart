@@ -221,6 +221,7 @@ Container MapText() {
       collapsed: collapsedPanel(),
       panelBuilder: (ScrollController sc) => changeRestaurant(sc),
       maxHeight: MediaQuery.sizeOf(context).height * 0.66,
+      minHeight: MediaQuery.sizeOf(context).height * 0.13,
     );
   }
 

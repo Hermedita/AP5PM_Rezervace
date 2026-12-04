@@ -66,7 +66,6 @@ class Kalendar extends StatefulWidget{
     selectedRestaurant.addListener(_onRestaurantChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) => _onRestaurantChanged());
     initializeDateFormatting('cs_CZ').then((_) {if (mounted) setState(() => _localeReady = true);});
-    //retrieveThemeMode();
   }
 
   @override
@@ -172,7 +171,6 @@ class Kalendar extends StatefulWidget{
                     ),),
                 ),
             ),
-            //const Padding(padding: EdgeInsets.all(16),),
 
               //child 2 - calendar
               TimeslotCalendar(
@@ -188,28 +186,6 @@ class Kalendar extends StatefulWidget{
 
               if (_loading_active) const Center(child: CircularProgressIndicator()),
               //child 3 - btns with time avaliability
-
-
-/*              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  children: _days.map((d) => Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                    selectedColor: isDarkMode ? titlesUglyCervena : choiceModraDarker,
-                    backgroundColor: isDarkMode ? choiceCervena : choiceModra,
-                      label: Text('${d.day}.${d.month}.'),
-                      selected: _day != null && _sameDay(d, _day!),
-                      onSelected: (_) => setState(() {
-                        _day = d;
-                        _page = 0;
-                        selectedTimeSlot.value = null;
-                      }),
-                    ),
-                  )).toList(),
-                ),
-              ),*/
               ValueListenableBuilder<Timeslot?>(
                 valueListenable: selectedTimeSlot,
                 builder: (context, selected, _) => Padding(

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../data/menuItem_data.dart';
 import '../data/restaurant_data.dart';
 import '../models/menuItem.dart';
-import '../models/restaurant.dart';
 
 
 /*

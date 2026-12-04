@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:reztaurace/data/lang_data.dart';
 import 'package:reztaurace/data/menuItem_data.dart';
-import 'package:reztaurace/data/restaurant_data.dart';
 import 'package:reztaurace/widgets/menu_list_item.dart';
 
 import '../data/themes/colors.dart';
@@ -166,8 +165,6 @@ class Menu extends StatefulWidget{
             ),
           ),
         ),
-
-        //if (restaurants == null)  Center(child: Text('Vyberte restauraci na mapě', textAlign: TextAlign.center)),
 
         //child 4 - list of menu items
         if (_loading_active) const Center(child: CircularProgressIndicator())
