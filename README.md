@@ -29,32 +29,32 @@ nových a neobjevených restaurací a specialit v okolí uživatele.
    na jednotlivé ikony a fotky uživatele přesune na jednotlivé obrazovky
    obsahující více informací.
 
-![Homepage GIF](Reztaurace/assets/gifs/homepage.gif)
+<img src="Reztaurace/assets/gifs/homepage.gif" alt="Homepage GIF" width="318" height="565">
 
 2. **Mapa restaurací**, na které si uživatel může zobrazit všechny doposud
    přidané restaurace, jejich lokaci na mapě, informace a otevírací dobu. Zároveň
    je možné si zobrazit veškeré menu dané restaurace nebo případně na pobočku
    zavolat.
 
-![Map GIF](Reztaurace/assets/gifs/map.gif)
+<img src="Reztaurace/assets/gifs/map.gif" alt="Map GIF" width="318" height="565">
 
 3. **Menu** jídel slouží k zobrazení celkové otevírací doby pobočky, společně
    s jednotlivými položkami, které si můžete objednat. Jednotlivá jídla obsahují
    fotku jídla společně s názvem a popisem daného jídla.
 
-![Menu GIF](Reztaurace/assets/gifs/menu.gif)
+<img src="Reztaurace/assets/gifs/menu.gif" alt="Menu GIF" width="318" height="565">
 
 4. **Kalendář** sloužící pro vytvoření připomínky ohledně návštěvy vybrané
    restaurace. Zároveň je opět uživateli umožněno zavolat na danou pobočku a
    domluvit si objednávku osobně.
 
-![Calendar GIF](Reztaurace/assets/gifs/calendar.gif)
+<img src="Reztaurace/assets/gifs/calendar.gif" alt="Calendar GIF" width="318" height="565">
 
 5. **Nastavení** obsahuje dvě hlavní nastavitelné funkce: tmavý režim a jazyk.
    Aplikace v tuto chvíli podporuje dva jazyky: čeština a angličtina. Veškerá
    aplikace je těmto jazykům přizpůsobena.
 
-![Settings GIF](Reztaurace/assets/gifs/settings.gif)
+<img src="Reztaurace/assets/gifs/settings.gif" alt="Settings GIF" width="318" height="565">
 
 ## Použité nástroje
 Pro samotný projekt byl využit Flutter framework. Pro zprostředkování
